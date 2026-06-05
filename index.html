@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio Web</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: #f5f5f5; color: #333; }
+        .page { display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+        .page.active { display: flex; }
+        .titulo-componente { font-size: 2.5rem; font-weight: bold; margin: 20px 0; color: #222; }
+        p { max-width: 500px; line-height: 1.6; color: #666; margin-bottom: 20px; }
+        button { background: none; border: none; color: #0070f3; text-decoration: underline; font-size: 1rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div id="home" class="page active">
+        <h1 class="titulo-componente">Sarah</h1>
+        <p>Esta é a página principal do meu projeto.</p>
+        <button onclick="navegar('/sobre')">Ir para a página Sobre</button>
+    </div>
+
+    <div id="sobre" class="page">
+        <h1 class="titulo-componente">Sobre Mim</h1>
+        <p>Olá! Eu sou a Sarah, estudante focada em aprender novas tecnologias, desenvolvimento web e pronta para superar qualquer desafio de programação.</p>
+        <button onclick="navegar('/')">Voltar para a Home</button>
+    </div>
+
+    <script>
+        function navegar(rota) {
+            document.getElementById('home').classList.remove('active');
+            document.getElementById('sobre').classList.remove('active');
+            if (rota === '/sobre') {
+                document.getElementById('sobre').classList.add('active');
+            } else {
+                document.getElementById('home').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
